@@ -581,6 +581,8 @@ extension TailRTCSession {
             if shouldForceKF { armKeyFrame() }
             return false
         }
+        // 强制软件编码器立即输出帧（软件编码器需要主动刷新，否则内部缓冲导致高延迟）
+        VTCompressionSessionCompleteFrames(session, untilPresentationTimeStamp: pts)
         tailVision?.drainFirstFrameIfNeeded(session)
         return true
     }
